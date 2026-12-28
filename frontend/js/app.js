@@ -1,5 +1,10 @@
-const API_BASE =
-  window.location.port === "8000" ? "" : "http://localhost:8000";
+const isLocalStatic =
+  window.location.protocol === "file:" ||
+  ((window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1") &&
+    window.location.port !== "8000");
+
+const API_BASE = isLocalStatic ? "http://localhost:8000" : "";
 
 const targetButtons = document.querySelectorAll(".target-btn");
 const inputTextEl = document.getElementById("inputText");
