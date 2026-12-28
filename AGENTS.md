@@ -84,9 +84,30 @@ biztalk_antigravity/
 
 ---
 
-## 4. Antigravity 필수 준수 규칙
+## 4. 실행 및 테스트 (Running & Testing)
 
-### 4-1. 바이브 코딩 3원칙 (`PRD_업무말투변환기.md` 기반)
+### 4.1. 환경 설정
+```bash
+# uv를 사용한 가상환경 생성 및 의존성 설치
+uv venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r backend/requirements.txt
+```
+
+### 4.2. 백엔드 실행
+```bash
+cd backend
+uvicorn main:app --reload --port 8000
+```
+
+### 4.3. 프론트엔드 확인
+- `frontend/index.html`은 `http://localhost:8000` 으로 확인합니다.
+
+---
+
+## 5. Antigravity 필수 준수 규칙
+
+### 5-1. 바이브 코딩 3원칙 (`PRD_업무말투변환기.md` 기반)
 1. **완료 기준 우선 (Scope Lock)**:
    - PRD의 체크리스트 항목 구현에만 집중합니다.
    - **명시적으로 제외된 기능은 절대 임의로 추가하지 않습니다**: 로그인/회원 기능, 변환 이력 저장(DB), 과도한 디자인 고도화, 복잡한 에러 재시도 로직 등.
@@ -96,7 +117,7 @@ biztalk_antigravity/
 3. **버그는 원인 분석 먼저, 수정 나중**:
    - 에러가 발생하면 즉시 코드를 덮어쓰지 말고, 발생 원인을 먼저 분석·설명한 뒤 최소 범위로 수정합니다.
 
-### 4-2. 코딩 및 설계 원칙 (`.agents/skills/` 연계)
+### 5-2. 코딩 및 설계 원칙 (`.agents/skills/` 연계)
 - **단순성 우선 (`karpathy-guidelines`)**:
   - 요청받지 않은 추상화, 불필요한 설정 옵션, 과도한 방어 로직을 작성하지 않습니다.
   - 기존 파일 수정 시 요청된 부분만 외과적으로(Surgical) 수정하며, 관련 없는 코드나 문서를 임의로 리팩토링하지 않습니다.
@@ -105,29 +126,29 @@ biztalk_antigravity/
   - Vanilla HTML/CSS/JS 구조를 유지하되, UI 개선 요청 시 `.agents/skills/frontend-design/SKILL.md`의 원칙을 참고해 깔끔하고 사용성 높은 화면을 구성합니다.
   - 필수 UI 요소: 원문 입력창, 수신 대상 선택 버튼 4종(단일 선택), `[변환하기]` 버튼, 로딩 상태 표시, 결과 출력창, `[복사하기]` 버튼.
 
-### 4-3. 보안 및 환경 관리
+### 5-3. 보안 및 환경 관리
 - **민감 정보 보호**: `.env` 파일의 내용(예: `UPSTAGE_API_KEY`, `GITHUB_API_KEY`, `CONTEXT7_API_KEY` 등)을 절대 읽어서 출력하거나 커밋하지 않습니다.
 - **`.gitignore` 유지**: `.env`, `.venv/`, `__pycache__/`, `*.pyc`, `.DS_Store`, `node_modules/` 등이 Git 추적에서 제외되도록 유지합니다.
 - **의존성 관리**: `backend/requirements.txt`에 패키지와 최신 버전을 명시하고, `.venv` 가상환경에 설치해 격리합니다.
 
-### 4-4. 작업 흐름 및 검증
+### 5-4. 작업 흐름 및 검증
 - **언어**: 모든 응답, 계획, 설명은 **한국어**로 간결하고 명확하게 작성합니다.
 - **계획 → 실행 → 검증**:
   - 다중 파일 생성·수정 작업 전에는 구현 범위와 순서를 먼저 공유합니다.
   - 구현 후에는 가능한 범위에서 로컬 서버 실행(`uvicorn main:app --reload`), `/health` 및 `/api/convert` 응답 확인, 프론트엔드 동작 테스트(필요 시 `playwright` MCP 활용)로 검증하고 결과를 보고합니다.
 
-## 5. 보안 및 금지 사항 (Security & Restrictions)
+## 6. 보안 및 금지 사항 (Security & Restrictions)
 
 - **API 키 보호**: `.env` 파일에 저장된 `UPSTAGE_API_KEY` 등이 코드에 노출되거나 커밋되지 않도록 주의합니다.
 - **Git 조작**: `~/.gemini/AGENTS.md`에 명시된 Git 관련 금지 작업(강제 푸시, 히스토리 파괴 등)을 절대 수행하지 않습니다.
 - **응답 언어**: 모든 설명과 주석은 **한국어**로 작성합니다.
 ---
 
-### 6. @PRD_업무말투변환기.md 문서와 AGENTS.md 문서 항상 최신화 하기
+### 7. @PRD_업무말투변환기.md 문서와 AGENTS.md 문서 항상 최신화 하기
 * 모든 변경사항이 발생하면 (예를 들어 기능이나 요구사항이 변경 되거나, 화면명세가 변경되거나, Source Code가 변경 되거나 라이브러리 버전이 변경되면) 관련된 markdown 문서들도 반드시 업데이트 합니다. 
 * 구현이 완료된 사항들은 `@PRD_업무말투변환기.md\2. 완료 체크리스트`에 모두 체크표시를 해서 완료 되었음을 반드시 표시하세요.
 * `@PRD_업무말투변환기.md\8. 단계별 구현 순서` 에서도 단계별로 구현이 완료되면 체크표시를 해서 완료 되었음을 반드시 표시하세요.
 
-## 7. Plan 수립한 결과를 @plans/ 폴더에 md 형식으로 저장하세요.
+## 8. Plan 수립한 결과를 @plans/ 폴더에 md 형식으로 저장하세요.
   * 단계별 구현을 요청하면 먼저 단계별 plan markdown 문서를 @plans/ 폴더 아래에 작성하세요
   * plan을 먼저 작성하고 반드시 확인을 받으세요. 
