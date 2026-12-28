@@ -20,9 +20,14 @@
 ### 현재 존재하는 파일
 - `개요서_업무말투변환기.md` — 프로그램 개요서
 - `PRD_업무말투변환기.md` — 제품 요구사항 명세서 (PRD)
+- `AGENTS.md` — 에이전트 지침 (본 문서)
+- `plans/` — 단계별 구현 계획 문서 폴더 (`step1_env_setup.md` 등)
 - `.agents/mcp_config.json` — MCP 서버 설정 (`github`, `context7`, `playwright`)
 - `.agents/skills/frontend-design/SKILL.md` — 프론트엔드 디자인 가이드 스킬
 - `.agents/skills/karpathy-guidelines/SKILL.md` — LLM 코딩 품질 가이드라인 스킬
+- `.venv/` — Python 가상환경 (`requirements.txt` 패키지 설치 완료)
+- `backend/` — 백엔드 디렉토리 (`routers/`, `services/`, `prompts/`, `models/`, `requirements.txt`)
+- `frontend/` — 프론트엔드 디렉토리 (`css/`, `js/`)
 - `.env` — 환경 변수 파일 (API 키 보관, **읽기/출력/커밋 절대 금지**)
 - `.gitignore` — Git 제외 목록
 
@@ -110,3 +115,19 @@ biztalk_antigravity/
 - **계획 → 실행 → 검증**:
   - 다중 파일 생성·수정 작업 전에는 구현 범위와 순서를 먼저 공유합니다.
   - 구현 후에는 가능한 범위에서 로컬 서버 실행(`uvicorn main:app --reload`), `/health` 및 `/api/convert` 응답 확인, 프론트엔드 동작 테스트(필요 시 `playwright` MCP 활용)로 검증하고 결과를 보고합니다.
+
+## 5. 보안 및 금지 사항 (Security & Restrictions)
+
+- **API 키 보호**: `.env` 파일에 저장된 `UPSTAGE_API_KEY` 등이 코드에 노출되거나 커밋되지 않도록 주의합니다.
+- **Git 조작**: `~/.gemini/AGENTS.md`에 명시된 Git 관련 금지 작업(강제 푸시, 히스토리 파괴 등)을 절대 수행하지 않습니다.
+- **응답 언어**: 모든 설명과 주석은 **한국어**로 작성합니다.
+---
+
+### 6. @PRD_업무말투변환기.md 문서와 AGENTS.md 문서 항상 최신화 하기
+* 모든 변경사항이 발생하면 (예를 들어 기능이나 요구사항이 변경 되거나, 화면명세가 변경되거나, Source Code가 변경 되거나 라이브러리 버전이 변경되면) 관련된 markdown 문서들도 반드시 업데이트 합니다. 
+* 구현이 완료된 사항들은 `@PRD_업무말투변환기.md\2. 완료 체크리스트`에 모두 체크표시를 해서 완료 되었음을 반드시 표시하세요.
+* `@PRD_업무말투변환기.md\8. 단계별 구현 순서` 에서도 단계별로 구현이 완료되면 체크표시를 해서 완료 되었음을 반드시 표시하세요.
+
+## 7. Plan 수립한 결과를 @plans/ 폴더에 md 형식으로 저장하세요.
+  * 단계별 구현을 요청하면 먼저 단계별 plan markdown 문서를 @plans/ 폴더 아래에 작성하세요
+  * plan을 먼저 작성하고 반드시 확인을 받으세요. 
